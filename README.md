@@ -234,6 +234,7 @@ Health checks stay available at `/api/health`, even while setup is incomplete.
 | `APP_URL` | Yes | Canonical public base URL used for generated links. |
 | `APP_DEFAULT_LOCALE` | No | Default language (`de` or `en`). Defaults to `de`. |
 | `LEGAL_PAGES_ENABLED` | No | Enables `/imprint` and `/privacy`. Defaults to `false`. |
+| `TRUST_CF_CONNECTING_IP` | No | Uses `CF-Connecting-IP` for rate limits when the last `X-Forwarded-For` address is private. Set to `true` only if every request reaches the app through Cloudflare, otherwise clients can choose their own address. Defaults to `false`. |
 | `DATAFAST_WEBSITE_ID` | No | Enables optional DataFast tracking when set together with `DATAFAST_DOMAIN`. |
 | `DATAFAST_DOMAIN` | No | Domain sent to DataFast when optional tracking is enabled. |
 | `DATABASE_URL` | Local dev or external DB only | Direct database connection string. |

@@ -15,10 +15,14 @@ function isPrivateIp(value: string) {
 }
 
 /**
- * Address used as the rate limit key. A Cloudflare Tunnel reaches the reverse proxy
- * from a private address, so CF-Connecting-IP only counts when the last hop is private.
+ * Address used as the rate limit key. Clients can send CF-Connecting-IP themselves, so it
+ * only counts when the operator opts in and the last hop is private, as with a Cloudflare Tunnel.
  */
 export function getClientIp(request: Request) {
+  if (process.env.TRUST_CF_CONNECTING_IP !== "true") {
+    return getForwardedIp(request);
+  }
+
   const cloudflareIp = request.headers.get("cf-connecting-ip")?.trim();
   const lastHop = request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
 

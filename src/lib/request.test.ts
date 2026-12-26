@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getClientIp, getForwardedIp } from "./request";
 
@@ -8,7 +8,36 @@ function request(headers: Record<string, string>) {
   return new Request("https://tempoll.example.com/api/events", { headers });
 }
 
-describe("getClientIp", () => {
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
+describe("getClientIp without TRUST_CF_CONNECTING_IP", () => {
+  it.each([undefined, "", "false", "TRUE", "1", "yes", " true "])(
+    "ignores the Cloudflare address when the variable is %j",
+    (value) => {
+      vi.stubEnv("TRUST_CF_CONNECTING_IP", value);
+
+      expect(
+        getClientIp(request({ "cf-connecting-ip": VISITOR, "x-forwarded-for": "172.18.0.1" })),
+      ).toBe("172.18.0.1");
+      expect(
+        getClientIp(
+          request({
+            "cf-connecting-ip": "198.51.100.99",
+            "x-forwarded-for": `${VISITOR}, 172.18.0.1`,
+          }),
+        ),
+      ).toBe(VISITOR);
+    },
+  );
+});
+
+describe("getClientIp with TRUST_CF_CONNECTING_IP=true", () => {
+  beforeEach(() => {
+    vi.stubEnv("TRUST_CF_CONNECTING_IP", "true");
+  });
+
   it.each(["10.0.1.1", "172.18.0.1", "192.168.1.1", "127.0.0.1", "::1", "fd12:3456::1", "fe80::1"])(
     "uses the Cloudflare address when the tunnel connects from %s",
     (gateway) => {

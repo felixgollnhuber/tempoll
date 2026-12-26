@@ -16,6 +16,7 @@ services:
       APP_URL: ${APP_URL:?Set the public app URL, for example https://meet.example.com}
       APP_DEFAULT_LOCALE: ${APP_DEFAULT_LOCALE:-de}
       LEGAL_PAGES_ENABLED: ${LEGAL_PAGES_ENABLED:-false}
+      TRUST_CF_CONNECTING_IP: ${TRUST_CF_CONNECTING_IP:-false}
       DATAFAST_WEBSITE_ID: ${DATAFAST_WEBSITE_ID:-}
       DATAFAST_DOMAIN: ${DATAFAST_DOMAIN:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
