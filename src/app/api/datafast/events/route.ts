@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getClientIp } from "@/lib/request";
+import { getForwardedIp } from "@/lib/request";
 import { PRIVATE_NO_STORE_HEADERS } from "@/lib/security";
 
 const DATAFAST_EVENTS_URL = "https://datafa.st/api/events";
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const ip = getClientIp(request);
+  const ip = getForwardedIp(request);
   const origin = request.headers.get("origin") ?? new URL(request.url).origin;
   const contentType = request.headers.get("content-type") ?? "application/json";
   const userAgent = request.headers.get("user-agent");

@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const getClientIp = vi.fn();
+const getForwardedIp = vi.fn();
 const fetchMock = vi.fn();
 
 vi.mock("@/lib/request", () => ({
-  getClientIp,
+  getForwardedIp,
 }));
 
 describe("POST /api/datafast/events", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    getClientIp.mockReturnValue("203.0.113.42");
+    getForwardedIp.mockReturnValue("203.0.113.42");
     vi.stubGlobal("fetch", fetchMock);
   });
 
